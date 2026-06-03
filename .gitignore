@@ -1,0 +1,18 @@
+# Секреты
+.env
+
+# База данных
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env.local
+
+# Claude Code локальные настройки
+.claude/
