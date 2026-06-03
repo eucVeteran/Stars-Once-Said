@@ -6,6 +6,7 @@
   для маршрутизации ответов. sender_id хранится только для доставки и
   никогда не показывается получателю.
 """
+import os
 import secrets
 import time
 
@@ -45,6 +46,10 @@ _db: aiosqlite.Connection | None = None
 async def init_db() -> None:
     """Открыть соединение и создать таблицы, если их нет."""
     global _db
+    # Создаём каталог под файл БД, если его ещё нет (например, том /data).
+    parent = os.path.dirname(DB_PATH)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     _db = await aiosqlite.connect(DB_PATH)
     _db.row_factory = aiosqlite.Row
     await _db.executescript(SCHEMA)

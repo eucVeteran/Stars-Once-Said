@@ -8,9 +8,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-# BOT_TOKEN передаётся через окружение (-e BOT_TOKEN=... или env-файл).
-# База кладётся в /data — смонтируй том, чтобы данные пережили перезапуск.
+# BOT_TOKEN передаётся через переменную окружения сервиса.
+# База кладётся в /data — подключи Railway Volume с mount path /data, чтобы
+# данные пережили редеплой. (Инструкция VOLUME билдером Railway не поддерживается.)
 ENV DB_PATH=/data/stars.db
-VOLUME ["/data"]
 
 CMD ["python", "main.py"]
